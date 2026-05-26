@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "Livingstone";
+  src: url("assets/fonts/Livingst.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Upheaval";
+  src: url("assets/fonts/Upheaval.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --ink: #f8e7bd;
+  --shadow: #221a2c;
+  --panel: #392245;
+  --panel-light: #6b3b53;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 216, 145, 0.25), transparent 24rem),
+    linear-gradient(180deg, #171b38 0%, #20152b 52%, #0c0f22 100%);
+  color: var(--ink);
+  font-family: "Livingstone", Arial, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+}
+
+.game-shell {
+  width: min(100vw - 16px, 1240px);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+canvas {
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 16 / 9;
+  border: 6px solid #f1c16f;
+  border-radius: 12px;
+  background: #10162c;
+  image-rendering: pixelated;
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+
+.mobile-controls {
+  display: none;
+  gap: 10px;
+}
+
+.mobile-controls button {
+  border: 4px solid #f1c16f;
+  background: var(--panel);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 400;
+  padding: 10px 16px;
+  min-width: 78px;
+  border-radius: 10px;
+  box-shadow: 0 5px 0 var(--shadow);
+}
+
+.mobile-controls button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--shadow); }
+
+@media (max-width: 760px) {
+  body { overflow: auto; }
+  .mobile-controls { display: flex; }
+}
